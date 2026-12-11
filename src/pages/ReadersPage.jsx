@@ -50,11 +50,12 @@ function ReadersPage({ query, readers, loans, onAddReader, onEditReader, onToggl
         }
 
         let memberNumber = readers.length + 1;
-        let code = `DG-${String(memberNumber).padStart(4, '0')}`;
-        while (readers.some((reader) => reader.code === code)) {
-            memberNumber += 1;
-            code = `DG-${String(memberNumber).padStart(4, '0')}`;
-        }
+let code = `DG-${String(memberNumber).padStart(4, '0')}`;
+const existingCodes = new Set(readers.map((reader) => reader.code));
+while (existingCodes.has(code)) {
+    memberNumber += 1;
+    code = `DG-${String(memberNumber).padStart(4, '0')}`;
+}
 
         onAddReader({
             name,
